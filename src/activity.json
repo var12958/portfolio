@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://github.com/pandas-dev/pandas/pull/72376",
+    "title": "DOC clarify and expand weights parameter in plot.kde",
+    "status": "Submitted · open"
+  },
+  {
+    "url": "https://github.com/npm/cli/pull/9764",
+    "title": "docs: clarify devDependencies installation for git protocol",
+    "status": "Submitted · open"
+  },
+  {
+    "url": "https://github.com/osm-search/Nominatim/pull/4038",
+    "title": "Sync SQLAlchemy schema with NOT NULL constraints",
+    "status": "Submitted · closed"
+  },
+  {
+    "url": "https://github.com/osm-search/Nominatim/pull/4023",
+    "title": "Preserving orginal HAN characters for better results.",
+    "status": "Submitted · closed"
+  },
+  {
+    "url": "https://github.com/osm-search/Nominatim/pull/4017",
+    "title": "Preserving orginal HAN characters for better results.",
+    "status": "Submitted · closed"
+  },
+  {
+    "url": "https://github.com/osm-search/Nominatim/pull/4003",
+    "title": "Add pip rules for ASGI framework and development",
+    "status": "Submitted · closed"
+  },
+  {
+    "url": "https://github.com/osm-search/Nominatim/pull/3998",
+    "title": "Clarify Environment , osm2pgsql version requirement and ASGI dependencies in installation document",
+    "status": "Submitted · closed"
+  }
+]

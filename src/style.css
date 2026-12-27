@@ -1,0 +1,52 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    16px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+  color: #f7f1e4;
+  color-scheme: dark;
+  --gold: #efca88;
+  --line: #fff3;
+}
+button,
+a,
+select,
+input {
+  color: inherit;
+  font: inherit;
+}
+button,
+a {
+  cursor: pointer;
+  transition: 0.2s;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+button:hover,
+a:hover {
+  color: var(--gold);
+}
+button:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #ffd578;
+  outline-offset: 2px;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.65;
+  vertical-align: middle;
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Smart India Hackathon 2026",
+    "description": "Won the internal selection round at Coimbatore Institute of Technology.",
+    "linkedinPostUrl": null,
+    "certificateImage": null,
+    "relatedProjectIds": [],
+    "verificationStatus": "résumé"
+  },
+  {
+    "title": "INNOVISION 2.0",
+    "description": "Second place at Datalytics CIT for LICENSEIT, a dataset licensing platform.",
+    "linkedinPostUrl": null,
+    "certificateImage": null,
+    "relatedProjectIds": ["licenseit"],
+    "verificationStatus": "résumé"
+  },
+  {
+    "title": "Sentient Arena AI Competition",
+    "description": "Global Top 70.",
+    "linkedinPostUrl": null,
+    "certificateImage": null,
+    "relatedProjectIds": [],
+    "verificationStatus": "résumé"
+  },
+  {
+    "title": "GDG Techsprint 2025",
+    "description": "Top 20 finalist at Coimbatore Institute of Technology.",
+    "linkedinPostUrl": null,
+    "certificateImage": null,
+    "relatedProjectIds": [],
+    "verificationStatus": "résumé"
+  },
+  {
+    "title": "TECHNOMIND2K26",
+    "description": "Shortlisted for the national technical project exhibition at Karpagam Institute of Technology.",
+    "linkedinPostUrl": null,
+    "certificateImage": null,
+    "relatedProjectIds": [],
+    "verificationStatus": "résumé"
+  },
+  {
+    "title": "Responsible disclosure",
+    "description": "Reported an Android information-disclosure vulnerability to Bybit.",
+    "linkedinPostUrl": null,
+    "certificateImage": null,
+    "relatedProjectIds": [],
+    "verificationStatus": "résumé"
+  },
+  {
+    "title": "0G Zero Cup Hackathon",
+    "description": "Participated and built a cross-chain project on 0G.",
+    "linkedinPostUrl": null,
+    "certificateImage": null,
+    "relatedProjectIds": [],
+    "verificationStatus": "résumé"
+  }
+]

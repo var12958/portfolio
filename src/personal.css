@@ -1,0 +1,134 @@
+.personal button[aria-pressed="true"]:hover,
+.personal button[aria-pressed="true"]:focus {
+  color: #112135;
+}
+dialog.profileShell,
+dialog.markerBoard {
+  height: min(570px, 82dvh);
+  width: min(890px, 96vw);
+  border: 9px solid #212630;
+  box-shadow:
+    0 0 0 2px #626975,
+    0 24px 65px #0009;
+  background: #081422;
+}
+dialog.profileShell::backdrop,
+dialog.markerBoard::backdrop {
+  backdrop-filter: none;
+  background: #0003;
+}
+dialog.profileShell.max,
+dialog.markerBoard.max {
+  width: 96vw;
+  height: 96dvh;
+}
+.personal small,
+.personal h1 {
+  font-family: Consolas, monospace;
+  color: #93f2d6;
+}
+.personal h1 {
+  color: #fff9ed;
+  text-transform: uppercase;
+}
+.personal .links {
+  margin-bottom: 22px;
+}
+.personal p {
+  line-height: 1.75;
+}
+dialog.markerBoard {
+  background: #f5f6ed;
+  color: #203750;
+  border-color: #858d92;
+}
+.markerBoard .bar {
+  background: #dee5de;
+}
+.markerBoard main {
+  padding: clamp(16px, 3vw, 34px);
+}
+.notes h2,
+.notes h3,
+.notes .mapChoice,
+.notes .paperLink {
+  font-family: Kalam, cursive;
+}
+.notes h2 {
+  font-size: clamp(26px, 3vw, 42px);
+  margin: 12px 0;
+  color: #206d58;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.notes button {
+  background: transparent;
+  color: #193e66;
+  border: none;
+}
+.notes button:hover,
+.notes button:focus-visible {
+  text-decoration: underline #ae463a;
+}
+.notes .mapChoice {
+  display: block;
+  text-align: left;
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1.2;
+  padding: 9px 0;
+}
+.mapChoice small {
+  display: block;
+  color: #206d58;
+  font-size: 0.78em;
+}
+.notes .rubber {
+  float: right;
+  background: #283646;
+  color: white;
+  box-shadow: 0 5px #99a5ab;
+  transform: rotate(3deg);
+}
+.writing {
+  display: flex;
+  gap: 6px 22px;
+  flex-wrap: wrap;
+  font:
+    22px Kalam,
+    cursive;
+}
+.writing span {
+  animation: write 0.35s both;
+}
+@keyframes write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.notes .paperLink {
+  background: #ffe797;
+  border-radius: 1px;
+  margin: 6px 16px 8px 0;
+  transform: rotate(-2deg);
+  font-size: 18px;
+  box-shadow: 2px 5px 8px #0002;
+}
+.notes .paperLink:nth-child(even) {
+  transform: rotate(2deg);
+  background: #cee9d2;
+}
+select.filtered {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+@media (prefers-reduced-motion: reduce) {
+  .writing span {
+    animation: none;
+  }
+}
