@@ -18,7 +18,9 @@ for (const slug of readdirSync("dist/projects")) {
   assert(recruiter.includes("/" + path));
   const code = read(path);
   assert(code.includes("<article>"));
-  assert(code.includes("https://github.com/var12958/"));
+  if (slug !== "quantresearch")
+    assert(code.includes("https://github.com/var12958/"));
+  else assert(code.includes("Holm"));
   assert(readFileSync("dist/sitemap.xml", "utf8").includes(path));
 }
 console.log("Static content, project links and sitemap passed");

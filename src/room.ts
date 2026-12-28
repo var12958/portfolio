@@ -1,8 +1,9 @@
+import { show, sketch, colors } from "./previews";
 import { books, drawMap } from "./skills";
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { paint, ink, desktop, editor, panel } from "./art";
+import { paint, ink, desktop, panel } from "./art";
 import { awards, drives } from "./objects";
 import { projects } from "./content";
 export const step = Math.PI / 3;
@@ -293,7 +294,8 @@ export function build(scene: T.Scene, low: boolean, dirty: () => void) {
     t.dispose();
     dirty();
   });
-  monitor(home, 62, -158, 33, 51, "BEAST", editor(), -0.34);
+  const reel = paint(800, 1240, (c) => show(c, 0, 0));
+  const vertical = monitor(home, 62, -158, 33, 51, "Showcase", reel, -0.34);
   const pc = group(home, 94, 0, -189, "Hardware");
   pc.rotation.y = -0.33;
   contact(pc, 65, 62);
@@ -583,7 +585,7 @@ export function build(scene: T.Scene, low: boolean, dirty: () => void) {
     0.61,
     0xb34834,
   );
-  const stand = group(home, 73, 0, -141, "Skills");
+  const stand = group(home, 85, 0, -141, "Skills");
   cyl(stand, 0, 1, 0, 9, 2, black);
   cyl(stand, 0, 16, 0, 0.9, 32, metal);
   wire(
@@ -604,78 +606,67 @@ export function build(scene: T.Scene, low: boolean, dirty: () => void) {
   const striker = group(home, 39, 0.52, -129, "Carrom Empire");
   cyl(striker, 0, 0.5, 0, 3.1, 1, 0xffab67);
   cyl(striker, 0, 1, 0, 2.2, 0.1, 0xc54528);
-  const accents = [
-    "#ff9665",
-    "#68c1fa",
-    "#73dabc",
-    "#c0a3ff",
-    "#fac553",
-    "#ed8ead",
-    "#91c86e",
-    "#e7c4a2",
-  ];
   const lab = zones[3];
-  const idle = panel(
-    "Project archive",
-    "INSERT SSD    /    08 DRIVES",
-    "#132641",
-  );
-  const display = monitor(lab, -33, -181, 82, 49, "Projects", idle, 0.09);
-  const rack = group(lab, 52, 0, -164);
-  contact(rack, 103, 42);
-  box(rack, 0, 30, -7, 77, 60, 14, metal, 1);
-  for (let i = 0; i < 5; i++) box(rack, 0, i * 14 + 2, 0, 77, 1, 20, black);
+  const idle = panel("All projects", "SEARCH / FILTER", "#132641");
+  const display = monitor(lab, 89, -184, 29, 23, "Projects", idle, 0.38);
+  const rack = group(lab, 0, 0, -179);
+  contact(rack, 170, 36);
+  box(rack, 0, 41, -7, 137, 77, 14, metal, 2);
+  for (let i = 0; i < 4; i++) box(rack, 0, 4 + i * 24, 0, 137, 1, 14, black);
   const slots = drives.map((name, i) => {
     const g = group(
       lab,
-      33 + (i % 2) * 38,
-      51 - Math.floor(i / 2) * 14,
-      -159,
+      ((i % 3) - 1) * 44,
+      64 - Math.floor(i / 3) * 24,
+      -174,
       name,
     );
-    const color = accents[i];
-    box(g, 0, 0, 0, 35, 11, 6, i % 2 ? 0x242a37 : 0x424a55, 1);
-    box(g, 0, -5.9, 0, 19, 1, 3, 0xd2ae69);
-    box(g, -16, 0, 3, 1, 9, 0.2, new T.MeshBasicMaterial({ color }));
+    const color = colors[i];
+    box(g, 0, 0, 0, 42, 22, 6, black, 0.75);
+    box(g, 0, -11, 0, 19, 1, 3, 0xd2ae69);
     face(
       g,
       0,
       0,
       3.1,
-      30,
-      9,
-      paint(750, 225, (c) => {
-        c.fillStyle = "#141c26";
-        c.fillRect(0, 0, 750, 225);
+      41,
+      21,
+      paint(984, 504, (c) => {
+        const p = projects.find((p) => p.name === name)!;
+        c.fillStyle = "#101d2b";
+        c.fillRect(0, 0, 984, 504);
+        c.save();
+        c.translate(20, 135);
+        sketch(c, i, 0.26);
+        c.restore();
+        ink(c, name, 40, 92, 72, "#fff", 700);
+        ink(c, p.tags[0], 436, 187, 36, color, 600);
         ink(
           c,
-          name.toUpperCase(),
-          24,
-          98,
-          Math.min(68, 1030 / name.length),
-          "#fff",
-          700,
+          p.stack
+            .split(",")
+            .slice(0, 2)
+            .join(" · ")
+            .slice(0, 23)
+            .replace(/ · *$/, ""),
+          436,
+          268,
+          33,
+          "#c2d6e9",
         );
-        ink(
-          c,
-          projects.find((p) => p.name === name)!.tags[0],
-          24,
-          180,
-          38,
-          color,
-          600,
-          true,
-        );
+        ink(c, "Open project  ↗", 436, 375, 45, color, 600);
+        c.fillStyle = color;
+        c.fillRect(0, 0, 9, 504);
       }),
     );
     const led = basic(0x64747c);
-    box(g, 15, 3, 3.2, 1.2, 0.5, 0.3, led);
+    box(g, 19, 9, 3.2, 1.2, 0.5, 0.3, led);
     return { g, led, start: g.position.clone(), name };
   });
-  const dock = group(lab, 8, 0, -121, "Dock");
+  const dock = group(lab, 8, 0, -142, "Dock");
   contact(dock, 62, 28);
-  box(dock, 0, 4, 0, 45, 8, 17, metal, 1.4);
-  box(dock, 0, 8, 0, 36, 0.2, 7, black);
+  box(dock, 0, 4, 0, 50, 8, 17, metal, 1.4);
+  box(dock, 0, 8, 0, 43, 0.2, 7, black);
   face(
     dock,
     0,
@@ -690,8 +681,8 @@ export function build(scene: T.Scene, low: boolean, dirty: () => void) {
     }),
   );
   wire(lab, [
-    [8, 4, -128],
-    [4, 1, -143],
+    [8, 4, -149],
+    [4, 1, -152],
     [-31, 1, -151],
     [-42, 4, -165],
   ]);
@@ -753,7 +744,7 @@ export function build(scene: T.Scene, low: boolean, dirty: () => void) {
       paint(760, 560, (c) => {
         c.fillStyle = "#efede4";
         c.fillRect(0, 0, 760, 560);
-        c.fillStyle = accents[i];
+        c.fillStyle = colors[i];
         c.fillRect(0, 0, 760, 70);
         ink(
           c,
@@ -1091,6 +1082,8 @@ export function build(scene: T.Scene, low: boolean, dirty: () => void) {
     slots,
     display,
     idle,
+    reel,
+    vertical,
     fans,
     keys,
     drops,

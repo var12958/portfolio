@@ -51,7 +51,7 @@ try {
   await zone(3);
   await p.locator(".title").click();
   await shot("archive");
-  if (!before) assert.equal(await p.locator(".row").count(), 11);
+  if (!before) assert.equal(await p.locator(".row").count(), 12);
   await close();
   await p.locator(".pill").click();
   await shot("recruiter");

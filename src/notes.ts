@@ -1,0 +1,66 @@
+// Problem, pipeline, tradeoff, evidence boundary, proposed extension.
+export const notes: Record<string, string[]> = {
+  BEAST: [
+    "How can a coding agent plan changes across a repository while leaving decisions with the developer?",
+    "Repository → retrieval → plan → approval → tools → tests",
+    "Dependencies constrain execution order. Approval separates a proposed change from the action that applies it.",
+    "",
+    "Measure how often retrieved context changes the plan on a fixed task set.",
+  ],
+  MOBILESHIELD: [
+    "Can traffic features identify unfamiliar Android malware without leaking related flows across splits?",
+    "Flows → groups → features → classifiers → family holdout",
+    "Grouping related samples makes the evaluation harder and more representative of unfamiliar families.",
+    "",
+    "Inspect per-family errors behind the multiclass score.",
+  ],
+  MEDICARE: [
+    "How can a hospital prototype turn symptom entries into a shared urgency queue?",
+    "Symptoms → classifier → Flask → queue → event stream",
+    "Separating predictions from dashboard updates lets roles share a queue without repeated refreshes.",
+    "",
+    "Test concurrent queue updates with synthetic records.",
+  ],
+  QUANTRESEARCH: [
+    "Does better probability estimation translate into stronger net returns across stocks and forecast horizons?",
+    "Stock histories → purged splits → fit → calibration → delayed trades → Holm correction",
+    "Temporal splits separate training from future outcomes. Trading costs and multiple testing address two different sources of overstatement.",
+    "",
+    "Publish per-fold predictions, costs and adjusted significance values for reproducibility.",
+  ],
+  Statistella: [
+    "How do player and team comparisons change across NBA seasons?",
+    "Game and roster CSVs → pandas → Plotly → Streamlit",
+    "Separate views preserve the distinction between game, player and team statistics.",
+    "The dashboard supports exploratory comparisons. The example below uses illustrative scores.",
+    "Add automated checks for duplicate game identifiers.",
+  ],
+  MatchPulse: [
+    "How can changing scores and odds be presented together during a match?",
+    "TxLINE streams → normalization → match analysis → fan view",
+    "Normalizing feed values creates a common representation before analysis.",
+    "The replay illustrates event ordering. No live feed or prediction score is asserted.",
+    "Evaluate out-of-order events with recorded fixtures.",
+  ],
+  "BTC Prediction": [
+    "How can price history and sentiment inform a nearest-neighbor estimate?",
+    "Market inputs → sentiment → nearest neighbors → Streamlit",
+    "A local comparison depends on how similar historical examples are selected.",
+    "No verified out-of-sample accuracy or returns are available.",
+    "Compare against a persistence baseline across rolling windows.",
+  ],
+  LICENSEIT: [
+    "How can access to licensed training data leave an auditable record?",
+    "Dataset → Shelby → license → delivery receipt → Aptos",
+    "Keeping the file and its delivery receipt separate allows a record of access without placing the dataset in the receipt.",
+    "Second place at INNOVISION 2.0, Datalytics CIT.",
+    "Test replayed receipts and license changes.",
+  ],
+  "Carrom Empire": [
+    "How can a browser board game connect precision shots with longer-term economic decisions?",
+    "Striker → pocketed coins → currency → property choices",
+    "The game design ties purchases to shots. Both board control and spending affect later choices.",
+    "The diagram illustrates a collision. No released playable build is linked.",
+    "Compare shot consistency across mobile refresh rates.",
+  ],
+};

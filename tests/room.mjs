@@ -29,7 +29,7 @@ try {
       await p.locator("aside button").nth(i).click();
       if (items[i] === "Desk lamp") continue;
       await dialog.waitFor();
-      if (index === 3 && i > 0 && i < 9) {
+      if (index === 3 && i > 0 && i < 10) {
         await p.locator('canvas[data-drive="' + items[i] + '"]').waitFor();
         assert.equal(await dialog.locator("article h1").innerText(), items[i]);
         await dialog.getByText("Eject").click();

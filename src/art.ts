@@ -71,7 +71,15 @@ export function desktop(image?: HTMLImageElement) {
     c.fillRect(0, 0, 1600, 900);
     ink(c, ">_", 115, 248, 78, "#ffa477", 700, true);
     ink(c, "VARUN U S", 107, 428, 154, "#fff", 700);
-    ink(c, "Engineer. Researcher. Builder.", 116, 523, 55, "#f3f7ff");
+    ink(
+      c,
+      "AI & ML | Software Engineering | Data Science",
+      116,
+      510,
+      43,
+      "#f3f7ff",
+    );
+    ink(c, "Quantitative Research", 116, 573, 43, "#f3f7ff");
     c.fillStyle = "#ffad85";
     c.beginPath();
     c.roundRect(116, 626, 423, 107, 54);
@@ -79,39 +87,3 @@ export function desktop(image?: HTMLImageElement) {
     ink(c, "Open desktop   ↗", 162, 695, 42, "#151d28", 600);
   });
 }
-export const editor = () =>
-  paint(750, 1100, (c) => {
-    c.fillStyle = "#101927";
-    c.fillRect(0, 0, 750, 1100);
-    ink(c, "●  ●  ●    BEAST   /   workflow", 45, 71, 31, "#81b7ff", 600, true);
-    [
-      "# Simulated workflow",
-      "",
-      "def run(task):",
-      "    repo = inspect_repo()",
-      "    plan = agent.plan(",
-      "        task, repo",
-      "    )",
-      "    if approve(plan):",
-      "        execute(plan)",
-      "        validate()",
-      "",
-      "────────────────────────",
-      "TESTS   /   résumé snapshot",
-      "",
-      "551 passed   ·   91% cover",
-      "",
-      "> Open BEAST  _",
-    ].forEach((l, i) =>
-      ink(
-        c,
-        l,
-        46,
-        155 + 53 * i,
-        34,
-        ["#93b1c7", "#f5b383", "#b49bff", "#89d7ea", "#e9edfb"][i % 5],
-        500,
-        true,
-      ),
-    );
-  });

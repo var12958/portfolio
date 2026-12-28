@@ -1,3 +1,4 @@
+import { show } from "./previews";
 import { books, branchFor, hitBranch, drawMap } from "./skills";
 import * as T from "three";
 import { build, step } from "./room";
@@ -9,8 +10,9 @@ export function engine(
   initial: number,
   select: (id: string) => void,
   tip: HTMLElement,
+  onSlide: (name: string, paused: boolean) => void,
 ) {
-  const low = quality === "Low",
+  const low = ["Low", "Battery Saver"].includes(quality),
     auto = quality === "Auto",
     gl = new T.WebGLRenderer({
       canvas,
@@ -45,11 +47,32 @@ export function engine(
     pressed = -1,
     pressTime = 0,
     light = 1;
-  let ratio = Math.min(
-    devicePixelRatio,
-    { Low: 0.62, Medium: 0.9, High: 1.3, Ultra: 2 }[quality] ??
-      (navigator.hardwareConcurrency < 6 ? 0.8 : 1.25),
-  );
+  const resting = () =>
+    Math.min(
+      devicePixelRatio,
+      {
+        Low: 1,
+        "Battery Saver": 1,
+        Balanced: 1.5,
+        Medium: 1.5,
+        High: 2,
+        Ultra: 2.5,
+      }[quality] ?? (innerWidth < 800 ? 2.5 : 1.6),
+    );
+  let ratio = resting();
+  let slideIndex = Math.floor(Math.random() * drives.length),
+    paused = reduce(),
+    elapsed = 0,
+    lastPaint = -1;
+  function stepSlide(change: number) {
+    if (change === 0) paused = !paused;
+    else {
+      slideIndex = (slideIndex + change + drives.length) % drives.length;
+      elapsed = 0;
+      paused = true;
+    }
+    lastPaint = -1;
+  }
   const data = build(scene, low, () => (dirty = true));
   if (limited) {
     const cheap = new Map<T.MeshStandardMaterial, T.MeshLambertMaterial>();
@@ -107,7 +130,7 @@ export function engine(
       .set(0, 57 + Math.sin(position * Math.PI) * 1.8, aspect < 0.9 ? 4 : 0)
       .applyAxisAngle(new T.Vector3(0, 1, 0), a);
     const n = Math.floor(position),
-      heights = [43, 43, 25, 27, 41];
+      heights = [43, 43, 25, 38, 41];
     aim
       .set(
         0,
@@ -138,6 +161,8 @@ export function engine(
         zoom,
       );
     }
+    if (aspect < 0.8 && zone === 2 && zoom === 0)
+      cam.fov = Math.min(72, cam.fov);
     cam.lookAt(aim);
     cam.updateProjectionMatrix();
     zones.forEach(
@@ -150,6 +175,7 @@ export function engine(
     dirty = false;
   };
   function resize() {
+    if (position === zone) ratio = resting();
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     gl.setPixelRatio(
@@ -171,6 +197,12 @@ export function engine(
         hit.object.material.depthWrite === false
       )
         continue;
+      if (hit.object === data.vertical && hit.uv && hit.uv.y < 0.17)
+        return hit.uv.x < 0.33
+          ? "Previous preview"
+          : hit.uv.x > 0.67
+            ? "Next preview"
+            : "Toggle rotation";
       let o: T.Object3D | null = hit.object;
       while (o && !o.name) o = o.parent;
       if (hit.object === data.surface && hit.uv)
@@ -212,7 +244,7 @@ export function engine(
       if (target.y < 2)
         target.y = [
           "Desktop",
-          "BEAST",
+          "Showcase",
           "Hardware",
           "Projects",
           "Contact",
@@ -287,6 +319,38 @@ export function engine(
     )
       return;
     const reduced = reduce();
+    if (zone === 2 && !document.querySelector("dialog[open]")) {
+      const playing =
+        !paused &&
+        !hover.includes("preview") &&
+        hover !== "Showcase" &&
+        hover !== "Toggle rotation";
+      if (playing) elapsed += Math.min(1000, now - last);
+      if (elapsed >= 8000) {
+        slideIndex = (slideIndex + 1) % drives.length;
+        elapsed = 0;
+        lastPaint = -1;
+      }
+      if (
+        lastPaint < 0 ||
+        (playing && elapsed - lastPaint > (limited ? 950 : 180))
+      ) {
+        const c = data.reel.image.getContext("2d")!;
+        show(c, slideIndex, (elapsed % 4000) / 4000);
+        if (paused) {
+          c.fillStyle = "#091424";
+          c.fillRect(0, 1050, 800, 190);
+          c.fillStyle = "#fff";
+          c.font = "bold 50px Arial";
+          c.fillText("‹   Prev       Play       Next   ›", 46, 1150);
+        }
+        data.reel.needsUpdate = true;
+        lastPaint = elapsed;
+        dirty = true;
+        canvas.dataset.showcase = drives[slideIndex];
+        onSlide(drives[slideIndex], paused);
+      }
+    }
     if (
       auto &&
       !reduced &&
@@ -369,8 +433,9 @@ export function engine(
           focus === g.name ||
           (!reduced &&
             intro &&
-            ["Desktop", "BEAST", "Terminal"][Math.floor((now - born) / 560)] ===
-              g.name));
+            ["Desktop", "Showcase", "Terminal"][
+              Math.floor((now - born) / 560)
+            ] === g.name));
       const dist = active
         ? awards.includes(g.name)
           ? focus
@@ -413,9 +478,9 @@ export function engine(
         travel = smooth(T.MathUtils.clamp((p - 0.23) / 0.57, 0, 1)),
         seat = smooth(Math.max(0, (p - 0.8) / 0.2));
       s.g.position.copy(s.start);
-      s.g.position.z += slide * 26;
-      s.g.position.lerp(new T.Vector3(8, 30, -121), travel);
-      s.g.position.y += Math.sin(Math.PI * travel) * 23 - seat * 16.5;
+      s.g.position.z += slide * 18;
+      s.g.position.lerp(new T.Vector3(8, 30, -142), travel);
+      s.g.position.y += Math.sin(Math.PI * travel) * 23 - seat * 11;
       s.g.rotation.y = Math.sin(travel * Math.PI) * -0.27;
       s.g.rotation.x = Math.sin(travel * Math.PI) * -0.16;
       s.led.color.set(p > 0.88 ? 0x76ffbe : 0x64747c);
@@ -434,13 +499,8 @@ export function engine(
         canvas.dataset.drive = "empty";
       }
     }
-    if (
-      auto &&
-      position === zone &&
-      now - start > 600 &&
-      ratio < Math.min(1, devicePixelRatio)
-    ) {
-      ratio = Math.min(1, devicePixelRatio);
+    if (auto && position === zone && now - start > 600 && ratio < resting()) {
+      ratio = resting();
       resize();
     }
     if (dirty) draw();
@@ -452,6 +512,8 @@ export function engine(
   window.addEventListener("keydown", key);
   return {
     move,
+    stepSlide,
+    currentSlide: () => drives[slideIndex],
     highlight,
     clear,
     pick,

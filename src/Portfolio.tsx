@@ -1,3 +1,6 @@
+import { Gallery, Quant, Preview } from "./Gallery";
+import { repository } from "./content";
+import { notes } from "./notes";
 import { Proof, Demo } from "./Extras";
 import { useState } from "react";
 import { profile as p, projects, domains, url, type Project } from "./content";
@@ -46,6 +49,7 @@ function Architecture() {
   );
 }
 export function Study({ item: i }: { item: Project }) {
+  const n = notes[i.name];
   return (
     <article>
       <small>
@@ -53,14 +57,41 @@ export function Study({ item: i }: { item: Project }) {
       </small>
       <h1>{i.name}</h1>
       <h3>{i.summary}</h3>
+      {n && (
+        <>
+          <Preview name={i.name} />
+          <h3>Problem</h3>
+          <p>{n[0]}</p>
+          <h3>Solution and implementation</h3>
+        </>
+      )}
       <p>{i.method}</p>
+      {n && (
+        <>
+          <h3>Architecture</h3>
+          <pre>{n[1]}</pre>
+          <h3>Technology and methods</h3>
+        </>
+      )}
       <p>{i.stack}</p>
       {[i.challenge, i.architecture, i.dataset, i.ownership].map(
         (s) => s && <p key={s}>{s}</p>,
       )}
+      {n && (
+        <>
+          <h3>Engineering decisions</h3>
+          <p>{n[2]}</p>
+          <h3>Evaluation</h3>
+          {!i.metrics.length && <p>{n[3]}</p>}
+        </>
+      )}
       {i.metrics.length > 0 && (
         <>
-          <small>Résumé snapshot</small>
+          <small>
+            {i.name === "QUANTRESEARCH"
+              ? "Reported research results"
+              : "Résumé snapshot"}
+          </small>
           {i.metrics.map((m) => (
             <p key={m}>
               {m}
@@ -72,6 +103,13 @@ export function Study({ item: i }: { item: Project }) {
         </>
       )}
       <p>{i.limitations}</p>
+      {i.name === "QUANTRESEARCH" && <Quant />}
+      {n && (
+        <>
+          <h3>Possible next step</h3>
+          <p>{n[4]}</p>
+        </>
+      )}
       <Demo name={i.name} />
       {i.repo === "BEAST" && <Architecture />}
       {i.images?.map((src) => (
@@ -79,13 +117,13 @@ export function Study({ item: i }: { item: Project }) {
       ))}
       {i.demo && <a href={i.demo}>Demo</a>}
       <p>
-        <a
-          href={p.links.GitHub + "/" + i.repo}
-          target="_blank"
-          rel="noreferrer"
-        >
-          View repository <ArrowUpRight />
-        </a>
+        {repository(i) ? (
+          <a href={repository(i)!} target="_blank" rel="noreferrer">
+            View repository <ArrowUpRight />
+          </a>
+        ) : (
+          "Repository unavailable"
+        )}
       </p>
     </article>
   );
@@ -104,13 +142,6 @@ export function Portfolio({
   const specific = projects.find((i) => i.name === page);
   if (specific) return <Study item={specific} />;
   const relevant = (i: Project) => domain === "All" || i.tags.includes(domain);
-  const ordered = projects
-    .filter(
-      (i) =>
-        Object.values(i).join(" ").toLowerCase().includes(q.toLowerCase()) &&
-        (all || relevant(i)),
-    )
-    .sort((a, b) => +relevant(b) - +relevant(a));
   const stack = projects.filter(relevant).flatMap((i) => i.stack.split(", "));
   const rank = ([k, v]: string[]) =>
     +(k === domain || stack.some((s) => v.includes(s)));
@@ -150,9 +181,7 @@ export function Portfolio({
       {view("Projects") && (
         <section id="projects">
           {all && <h2>Projects</h2>}
-          <p aria-live="polite">
-            {ordered.filter(relevant).length} of {projects.length} projects
-          </p>
+
           <div className="links">
             <select
               aria-label="Domain"
@@ -173,27 +202,7 @@ export function Portfolio({
               onChange={(e) => search(e.target.value)}
             />
           </div>
-          {all && domain !== "All" && (
-            <p>{domain} projects and related skills appear first.</p>
-          )}
-          {ordered.map((i) => (
-            <a
-              className="row"
-              key={i.name}
-              href={url(i)}
-              onClick={(e) => {
-                if (open && !e.metaKey && !e.ctrlKey) {
-                  e.preventDefault();
-                  open(i.name);
-                }
-              }}
-            >
-              <ArrowUpRight />
-              {i.name}
-              <small>{i.summary}</small>
-            </a>
-          ))}
-          {!ordered.length && <p>No matching projects.</p>}
+          <Gallery domain={domain} q={q} all={all} open={open} />
         </section>
       )}
       {view("Education") && (

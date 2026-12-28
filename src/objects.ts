@@ -1,15 +1,7 @@
 import { branches } from "./skills";
 import { profile } from "./content";
-export const drives = [
-  "BEAST",
-  "MOBILESHIELD",
-  "MEDICARE",
-  "Statistella",
-  "MatchPulse",
-  "LICENSEIT",
-  "Carrom Empire",
-  "BTC Prediction",
-];
+import { order } from "./content";
+export const drives = order;
 export const awards = profile.awards.map((a) => a.split("|")[0]);
 export const objects = [
   [
@@ -23,7 +15,7 @@ export const objects = [
   awards,
   [
     "Desktop",
-    "BEAST",
+    "Showcase",
     "Terminal",
     "Desk lamp",
     "Hardware",
@@ -47,5 +39,5 @@ export const labels: Record<string, string> = {
   Education: "College · Education",
   Contact: "Phone · Contact",
   Projects: "Project archive",
-  BEAST: "BEAST",
+  Showcase: "Showcase",
 };

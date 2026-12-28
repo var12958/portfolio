@@ -51,6 +51,8 @@ const staticPage = location.pathname.startsWith("/recruiter");
 function Room() {
   const [branch, setBranch] = useState(-1);
   const [zone, setZone] = useState(2),
+    [slide, setSlide] = useState("Projects"),
+    [paused, setPaused] = useState(false),
     [light, setLight] = useState(1),
     [lamp, toggle] = useState(true),
     [quality, setQ] = useState("Auto"),
@@ -97,6 +99,20 @@ function Room() {
       return;
     }
     clearTimeout(pending.current);
+    if (name === "Showcase") {
+      zoom("Showcase");
+      const n = camera.current?.currentSlide() || "Projects";
+      pending.current = window.setTimeout(() => open(n), 320);
+      return;
+    }
+    if (
+      ["Previous preview", "Next preview", "Toggle rotation"].includes(name)
+    ) {
+      camera.current?.stepSlide(
+        name === "Previous preview" ? -1 : name === "Next preview" ? 1 : 0,
+      );
+      return;
+    }
     if (name === "Dock") name = "Projects";
     if (zone === 3 && drives.includes(name) && camera.current?.load(name)) {
       dock(name);
@@ -180,6 +196,10 @@ function Room() {
             minimize(false);
           },
           tip.current!,
+          (name, stopped) => {
+            setSlide(name);
+            setPaused(stopped);
+          },
         );
         show(true);
       })
@@ -281,6 +301,36 @@ function Room() {
           else directory(false);
         }}
       />
+      {zone === 2 && loaded && (
+        <div className="mobileReel">
+          <button
+            onClick={() => select("Previous preview")}
+            aria-label="Previous preview"
+          >
+            ‹
+          </button>
+          <button onClick={() => select("Showcase")}>{slide} ↗</button>
+          <button
+            onClick={() => select("Toggle rotation")}
+            aria-label={paused ? "Play rotation" : "Pause rotation"}
+          >
+            {paused ? "▶" : "Ⅱ"}
+          </button>
+          <button
+            onClick={() => select("Next preview")}
+            aria-label="Next preview"
+          >
+            ›
+          </button>
+        </div>
+      )}
+      {zone === 3 && loaded && !drive && (
+        <div className="mobileReel">
+          <button onClick={() => select("Projects")} style={{ fontSize: 14 }}>
+            Browse all {drives.length} projects ↗
+          </button>
+        </div>
+      )}
       <span hidden className="tip" ref={tip} />
       <header>
         <button className="brand" onClick={() => go(2)}>
@@ -486,7 +536,14 @@ function Room() {
               </div>
               <h2>Graphics</h2>
               <div className="links">
-                {["Auto", "Low", "Medium", "High", "Ultra"].map((q) => (
+                {[
+                  "Auto",
+                  "High",
+                  "Balanced",
+                  "Battery Saver",
+                  "Low",
+                  "Ultra",
+                ].map((q) => (
                   <button
                     key={q}
                     aria-pressed={q === quality}

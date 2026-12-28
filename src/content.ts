@@ -84,6 +84,27 @@ const ai = "AI & Machine Learning",
   de = "Data Engineering";
 const collection = project.array().parse([
   {
+    name: "QUANTRESEARCH",
+    repo: "quantresearch",
+    summary:
+      "Machine Learning-Based Financial Market Prediction and Quantitative Research",
+    tags: ["Quantitative Research", "Machine Learning", sw, "Research"],
+    stack:
+      "Logistic Regression, walk-forward validation, probability calibration, backtesting",
+    status: "Research study",
+    dataset:
+      "Five stocks × three forecast horizons (1, 5 and 10 days) · 15 combinations",
+    method:
+      "Seven model families were evaluated with purged walk-forward splits. A separate holdout calibrated probabilities. The long-only backtest accounted for delayed execution, transaction costs and slippage, with buy-and-hold as the benchmark.",
+    metrics: [
+      "39 passing automated tests",
+      "Logistic Regression improved Brier score in 4 of 15 combinations.",
+      "Net strategy returns exceeded buy-and-hold in 1 of 15 combinations.",
+    ],
+    limitations:
+      "No result remained statistically significant after Holm correction. The study does not establish a profitable strategy.",
+  },
+  {
     name: "BEAST",
     repo: "BEAST",
     tags: [ai, sw],
@@ -206,6 +227,7 @@ const collection = project.array().parse([
   })),
 ]);
 const published = new Set([
+  "QUANTRESEARCH",
   "BEAST",
   "MOBILESHIELD",
   "MEDICARE",
@@ -218,8 +240,53 @@ const published = new Set([
   "Cross Chain",
   "Carrom Empire",
 ]);
-export const projects = collection.filter((p) => published.has(p.name));
-export const domains = ["All", ...new Set(projects.flatMap((p) => p.tags))];
+export const order = [
+  "BEAST",
+  "MOBILESHIELD",
+  "MEDICARE",
+  "QUANTRESEARCH",
+  "Statistella",
+  "MatchPulse",
+  "BTC Prediction",
+  "LICENSEIT",
+  "Carrom Empire",
+];
+export const projects = collection
+  .filter((p) => published.has(p.name))
+  .map((p) => ({
+    ...p,
+    primary: order.includes(p.name),
+    tags: [
+      ...new Set([
+        ...p.tags.filter((t) => t !== ai),
+        ...(p.tags.includes(ai)
+          ? [
+              "Artificial Intelligence",
+              ...(p.name === "BEAST" ? [] : ["Machine Learning"]),
+            ]
+          : []),
+        ...(["Carrom Empire", "MatchPulse"].includes(p.name) ? [sw] : []),
+      ]),
+    ],
+  }));
+export const primary = order.map((n) => projects.find((p) => p.name === n)!);
+export const domains = ["All", ...new Set(primary.flatMap((p) => p.tags))];
+export const paths: Record<string, string[]> = {
+  "Artificial Intelligence and Machine Learning": order.slice(0, 3),
+  "Software Engineering": [
+    "BEAST",
+    "QUANTRESEARCH",
+    "MatchPulse",
+    "Carrom Empire",
+  ],
+  "Data Science and Analytics": ["Statistella", "MEDICARE", "MatchPulse"],
+  "Quantitative Research": ["QUANTRESEARCH", "BTC Prediction", "MOBILESHIELD"],
+};
+export const researchRepository: string | null = null;
+export const repository = (i: Project) =>
+  i.name === "QUANTRESEARCH"
+    ? researchRepository
+    : profile.links.GitHub + "/" + i.repo;
 export const zones = [
   "Skills & Expertise",
   "Achievement Wall",

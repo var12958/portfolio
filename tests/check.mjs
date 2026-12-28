@@ -87,7 +87,7 @@ await shot("connected");
 await click("Eject");
 await p.locator('canvas[data-drive="empty"]').waitFor();
 await object("Project archive");
-await p.locator("select").selectOption("Blockchain");
+await p.locator("select").selectOption("Machine Learning");
 assert.ok((await p.locator(".row").count()) >= 2);
 await click("Close");
 await drag(900, 350, "Professional Corner");
